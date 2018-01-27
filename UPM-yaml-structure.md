@@ -16,12 +16,26 @@ specification:
   - on: (string) command run as writable layer to container
   - ports:
     -[external (string) host port]: [internal_port (string) container port]
+  - volumes:
+    - [folder_name]:container path
 - config: (map) tag for overriding other services.
   - [package_name (string) package name to override]:
     - before: [command]
     - on: [command]
     - ports:
       - [external (string) host port]: [internal_port (string) container port]
+    - volumes:
+      - [folder_name]:container path
+```yaml
+name: neo4j
+author: foo
+description: foo bar
+version: 3.3.2
+image: neo4j:3.3
+service:
+  volumes:
+    - data: /data
+```
 ```yaml
 name: foo
 author: foo
@@ -44,5 +58,4 @@ config:
      6060:7474
      7070:7373
 ```
-
 [#2](https://github.com/assister-ai/upm/issues/2) RFC topic
